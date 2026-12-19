@@ -51,6 +51,37 @@ UA_EDGE_159 = (
 
 CHUNK_UA = '"Microsoft Edge";v="159", "Not/A)Brand";v="8", "Chromium";v="159"'
 
+# ---------------------------------------------------------------------------
+# HAR 原始样本（Reqable 抓包 2026-12-19 07:37 UTC，用于离线回归测试）
+#
+# 来源：D:/harTotal/goticket是完整链路
+#   - entry[81] GET  /rest/events/issue-challenge?eventId=1835677 -> jwt
+#   - entry[104] POST /rest/events/1835677/listings 的 botDetectionToken
+#
+# 这些常量让 test_offline.py 在没有网络的情况下也能验证：
+#   decode_jwt_payload / solve_challenge / build_bot_detection_token 与原站一致。
+# ---------------------------------------------------------------------------
+
+HAR_SAMPLE_JWT = (
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+    "eyJzdWIiOiJib3QtZGV0ZWN0aW9uIiwiY2hhbGxlbmdlIjoiMTI3YzI2ZjhkN2ZjOTk1YmExZGU0NzYxMTM3ZjU0YmRiYmUwNjZlMTk3YWI1YzkwZDBlMjVhYzM1ODM3YWU2ZiIsInNhbHQiOiIyNDA0YmUwZGU5YTYxZWNkOWQyYmYzMGY5MTMyNTU2ZiIsInNpZ25hdHVyZSI6ImY3ZjcwMGJkYTRjZTEzNThkNDZkOTZmN2RmNjNhMTAxNDdjYjBmZDViY2FlNmQwNmJkMGIwMWM4OWE0ZmFkNTAiLCJhbGdvcml0aG0iOiJTSEEtMjU2IiwibWF4TnVtYmVyIjoxNTAwMDAsIm5vbmNlIjoiYjVkMTQ2MTQtYjYxYy00OWMyLTlhMTEtMTFjMTk5ZWRiZmM5IiwidGltZXN0YW1wIjoiMTc5NzY2NTgzMzUzMyIsImV4cGlyZXNBdCI6MTc5NzY2NTg2MzUzMywiZXZlbnRJZCI6IjE4MzU2NzcifQ."
+    "N_FzL4PnR0A5FcunTHy-5Sz64EvtGvcJmuy012mZQas"
+)
+
+HAR_SAMPLE_EXPECTED = {
+    # JWT payload 解出的挑战参数
+    "challenge": "127c26f8d7fc995ba1de4761137f54bdbbe066e197ab5c90d0e25ac35837ae6f",
+    "salt": "2404be0de9a61ecd9d2bf30f9132556f",
+    "algorithm": "SHA-256",
+    "maxNumber": 150000,
+    "eventId": "1835677",
+    # 浏览器实际解出的工作量证明答案（entry[104] 的 detectionResults）
+    "detection_number": 138477,
+    "detection_took_ms": 829,
+    # botDetectionToken base64 解码后的结构（took 是耗时，不参与校验）
+    "token_head": "eyJkZXRlY3Rpb25SZXN1bHRzIjoie1wibnVtYmVyXCI6MTM4NDc3LFwidG9v",
+}
+
 
 # ---------------------------------------------------------------------------
 # 工具函数
@@ -93,12 +124,30 @@ def extract_event_id(value: Any) -> str:
 
 
 def solve_challenge(jwt: str, *, max_attempts: Optional[int] = None) -> Dict[str, int]:
-    """纯算还原前端 bot challenge。
+    """纯算还原前端 bot challenge（工作量证明）。
 
-    前端逻辑（chunk 1wyeqz7bq1v5o.js）：
-        for h in 0..maxNumber:
-            if hex(WebCrypto.digest(algorithm, salt + h)) == challenge:
-                return {number: h, took: Date.now() - start}
+    逆向来源：gotickets.com/_next/static/immutable/chunks/1wyeqz7bq1v5o.js
+    中 getEventListings 的 fw 函数，原逻辑（minify 后变量名已还原为可读形式）：
+
+        const { challenge, salt, algorithm, maxNumber } = decodeJWT(issueJWT);
+        const alg = allowedAlgorithms.has(algorithm) ? algorithm : "SHA-256";
+        const limit = Number.isInteger(maxNumber) && maxNumber > 0
+            ? Math.min(maxNumber, 1e6) : 1e6;
+        for (let h = 0; h <= limit; h++) {
+            const digest = await crypto.subtle.digest(
+                alg.toUpperCase(), new TextEncoder().encode(salt + h));
+            if (hex(digest) === challenge) return { number: h, took: Date.now() - start };
+        }
+
+    要点：
+      1. 不是加密签名，是「找使哈希等于目标值的整数」——纯算可解，无需浏览器；
+      2. 拼接顺序是 salt + n（字符串），不是 n + salt；
+      3. digest 输出为十六进制小写字符串，与 JWT 里的 challenge 直接比较；
+      4. algorithm 白名单 SHA-1/SHA-256/SHA-384/SHA-512，缺省 SHA-256；
+      5. maxNumber 前端也会被压到 1e6，避免服务端下发超大值卡死页面；
+      6. took 只是浏览器上报的耗时统计，服务端不在意具体数值（实测任意值均通过）。
+
+    实测：HAR 样本 maxNumber=150000，n=138477，本地 hashlib 求解约 0.1 秒。
     """
     payload = decode_jwt_payload(jwt)
     challenge = str(payload.get("challenge") or "").lower()
@@ -137,7 +186,23 @@ def solve_challenge(jwt: str, *, max_attempts: Optional[int] = None) -> Dict[str
 
 
 def build_bot_detection_token(jwt: str, detection: Dict[str, int]) -> str:
-    """构造 botDetectionToken，字段与 JSON.stringify 完全一致（无空格）。"""
+    """构造 botDetectionToken，字段与前端 JSON.stringify 完全一致（无空格）。
+
+    前端原句：
+        return btoa(JSON.stringify({
+            detectionResults: JSON.stringify(o),
+            initialJWT: jwt
+        }));
+
+    结构注意（容易踩坑）：
+      - detectionResults 本身是一个「JSON 字符串」，而非对象，需要双层 json.dumps；
+      - initialJWT 是 issue-challenge 原样返回的完整 JWT，不重新编码；
+      - 外层整体再做一次 base64（btoa = 标准 base64，非 urlsafe）。
+
+    HAR 实测 token 长度 888 字节，解码后形如：
+        {"detectionResults":"{\\"number\\":138477,\\"took\\":829}",
+         "initialJWT":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."}
+    """
     obj = {
         "detectionResults": json.dumps(detection, separators=(",", ":")),
         "initialJWT": jwt,
@@ -223,8 +288,25 @@ def aggregate_section_prices(
 ) -> Tuple[List[Dict[str, Any]], List[SectionPrice]]:
     """把 listings 按票数过滤，并按座位区域聚合价格区间。
 
-    displayPrice 为票面价，allInPrice = displayPrice + serviceFee，
-    前端展示的 “Prices include all fees” 对应 allInPrice。
+    为什么票数在本地过滤（关键协议结论）：
+      前端 chunk 中 getEventListings 的调用是
+          useSWR(["/rest/events/{event-id}/listings","post",{params}])
+      params 只有 path.event-id，没有 quantity；URL 上的 ?quantity=N 只被
+      TicketsContainerWrapper 读取用于提示文案，筛选发生在浏览器内存里，
+      判断条件是 listing.validSplitQuantities 是否包含 N。
+      => 协议层「选票数」不是请求参数，所以同一份 listings 快照可以
+         派生任意票数视图，且不会额外产生请求。
+
+    字段说明：
+      - displayPrice    票面价（不含费）
+      - serviceFee      服务费
+      - allInPrice      = displayPrice + serviceFee，页面标注 "Prices include all fees"
+      - validSplitQuantities  该 listing 允许拆分成几张一起买（服务端下发）
+      - sectionId       座位区域 ID；venueConfiguration.sections 给出规范名，
+                        但 listing.section 可能大小写/子区名称不同，故两者都保留
+
+    聚合规则：按 sectionId 分组，取 display/allIn 的最小最大值形成区间，
+    并保留 cheapest listing 的 id/row 便于回溯。
     """
     listings = list(payload.get("listings") or [])
 
@@ -517,4 +599,6 @@ __all__ = [
     "build_bot_detection_token",
     "aggregate_section_prices",
     "build_ticket_prices",
+    "HAR_SAMPLE_JWT",
+    "HAR_SAMPLE_EXPECTED",
 ]
