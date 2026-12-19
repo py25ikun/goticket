@@ -1,0 +1,578 @@
+{
+  "generated_at": "2026-12-19 16:19:25",
+  "transport": "tlsfp:edge158",
+  "chain_status": {
+    "home": 200,
+    "event_page": 200,
+    "challenge": 200,
+    "listings": 200
+  },
+  "event_id": "1835677",
+  "event_name": "New York City Ballet - George Balanchine's The Nutcracker",
+  "event_time": "2026-12-19T14:00:00",
+  "venue_name": "David H. Koch Theater",
+  "currency": "USD",
+  "quantity": 2,
+  "section_count": 4,
+  "listing_count": 13,
+  "sections": [
+    {
+      "section_id": 1852944,
+      "section": "Orchestra",
+      "section_names": [
+        "Orchestra"
+      ],
+      "listing_count": 7,
+      "display_price_min": 340.0,
+      "display_price_max": 961.0,
+      "all_in_price_min": 374.0,
+      "all_in_price_max": 1057.0,
+      "valid_quantities": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "cheapest_listing_id": 8134420982,
+      "cheapest_row": "U",
+      "cheapest_all_in_price": 374.0
+    },
+    {
+      "section_id": 1852946,
+      "section": "Second Ring",
+      "section_names": [
+        "SECOND RING",
+        "SECOND RING CENTER",
+        "Second Ring Center"
+      ],
+      "listing_count": 3,
+      "display_price_min": 340.0,
+      "display_price_max": 1065.0,
+      "all_in_price_min": 374.0,
+      "all_in_price_max": 1171.0,
+      "valid_quantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cheapest_listing_id": 8186841923,
+      "cheapest_row": "E",
+      "cheapest_all_in_price": 374.0
+    },
+    {
+      "section_id": 1852947,
+      "section": "Third Ring",
+      "section_names": [
+        "THIRD RING",
+        "THIRD RING CENTER"
+      ],
+      "listing_count": 2,
+      "display_price_min": 343.0,
+      "display_price_max": 799.0,
+      "all_in_price_min": 377.0,
+      "all_in_price_max": 878.0,
+      "valid_quantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cheapest_listing_id": 8167421773,
+      "cheapest_row": "C",
+      "cheapest_all_in_price": 377.0
+    },
+    {
+      "section_id": 1852948,
+      "section": "Fourth Ring",
+      "section_names": [
+        "FOURTH RING"
+      ],
+      "listing_count": 1,
+      "display_price_min": 586.0,
+      "display_price_max": 586.0,
+      "all_in_price_min": 644.0,
+      "all_in_price_max": 644.0,
+      "valid_quantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cheapest_listing_id": 7698781724,
+      "cheapest_row": "K",
+      "cheapest_all_in_price": 644.0
+    }
+  ],
+  "listings": [
+    {
+      "id": 7698781724,
+      "eventId": 1835677,
+      "section": "FOURTH RING",
+      "sectionId": 1852948,
+      "row": "K",
+      "notes": "",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 586.0,
+      "serviceFee": 58.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 644.0,
+      "seatScore": 36.3,
+      "valueScore": 4.8
+    },
+    {
+      "id": 8134420982,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "U",
+      "quantity": 2,
+      "validSplitQuantities": [
+        2
+      ],
+      "flex": false,
+      "instant": true,
+      "displayPrice": 340.0,
+      "serviceFee": 34.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "PRINT_AT_HOME",
+      "deliveryMethods": [
+        {
+          "id": 3,
+          "enumName": "PRINT_AT_HOME",
+          "displayName": "Print at Home",
+          "retailDisplayName": "Print at Home",
+          "description": "Receive your tickets via email, print them in advance, and present them at the venue for entry.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "generalAdmission": false,
+      "allInPrice": 374.0,
+      "seatScore": 79.6,
+      "valueScore": 8.8
+    },
+    {
+      "id": 8186144466,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "G",
+      "notes": "",
+      "quantity": 2,
+      "validSplitQuantities": [
+        2
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 396.0,
+      "serviceFee": 40.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 436.0,
+      "seatScore": 97.5,
+      "valueScore": 8.8
+    },
+    {
+      "id": 7559442346,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "F",
+      "notes": "",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 961.0,
+      "serviceFee": 96.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 1057.0,
+      "seatScore": 98.7,
+      "valueScore": 5.3
+    },
+    {
+      "id": 8175793414,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "E",
+      "notes": "",
+      "quantity": 2,
+      "validSplitQuantities": [
+        1,
+        2
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 961.0,
+      "serviceFee": 96.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 1057.0,
+      "seatScore": 100.0,
+      "valueScore": 5.5
+    },
+    {
+      "id": 7935213247,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "H",
+      "notes": "",
+      "quantity": 6,
+      "validSplitQuantities": [
+        2,
+        4,
+        6
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 430.0,
+      "serviceFee": 43.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 473.0,
+      "seatScore": 96.2,
+      "valueScore": 8.3
+    },
+    {
+      "id": 8184677476,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "J",
+      "notes": "",
+      "quantity": 3,
+      "validSplitQuantities": [
+        1,
+        2,
+        3
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 377.0,
+      "serviceFee": 38.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 415.0,
+      "seatScore": 93.7,
+      "valueScore": 9.1
+    },
+    {
+      "id": 8186392794,
+      "eventId": 1835677,
+      "section": "Orchestra",
+      "sectionId": 1852944,
+      "row": "K",
+      "notes": "",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 406.0,
+      "serviceFee": 40.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 446.0,
+      "seatScore": 92.3,
+      "valueScore": 8.6
+    },
+    {
+      "id": 7698781786,
+      "eventId": 1835677,
+      "section": "SECOND RING",
+      "sectionId": 1852946,
+      "row": "E",
+      "notes": "",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 1065.0,
+      "serviceFee": 106.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 1171.0,
+      "seatScore": 59.9,
+      "valueScore": 4.2
+    },
+    {
+      "id": 8182822024,
+      "eventId": 1835677,
+      "section": "SECOND RING CENTER",
+      "sectionId": 1852946,
+      "row": "E",
+      "quantity": 4,
+      "validSplitQuantities": [
+        2,
+        4
+      ],
+      "flex": false,
+      "instant": true,
+      "displayPrice": 370.0,
+      "serviceFee": 37.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "PRINT_AT_HOME",
+      "deliveryMethods": [
+        {
+          "id": 3,
+          "enumName": "PRINT_AT_HOME",
+          "displayName": "Print at Home",
+          "retailDisplayName": "Print at Home",
+          "description": "Receive your tickets via email, print them in advance, and present them at the venue for entry.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "generalAdmission": false,
+      "allInPrice": 407.0,
+      "seatScore": 59.9,
+      "valueScore": 8.3
+    },
+    {
+      "id": 8186841923,
+      "eventId": 1835677,
+      "section": "Second Ring Center",
+      "sectionId": 1852946,
+      "row": "E",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 340.0,
+      "serviceFee": 34.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "PRINT_AT_HOME",
+      "deliveryMethods": [
+        {
+          "id": 3,
+          "enumName": "PRINT_AT_HOME",
+          "displayName": "Print at Home",
+          "retailDisplayName": "Print at Home",
+          "description": "Receive your tickets via email, print them in advance, and present them at the venue for entry.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "generalAdmission": false,
+      "allInPrice": 374.0,
+      "seatScore": 59.9,
+      "valueScore": 8.8
+    },
+    {
+      "id": 7698782381,
+      "eventId": 1835677,
+      "section": "THIRD RING",
+      "sectionId": 1852947,
+      "row": "E",
+      "notes": "",
+      "quantity": 4,
+      "validSplitQuantities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "flex": false,
+      "instant": false,
+      "displayPrice": 799.0,
+      "serviceFee": 79.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "MOBILE_TICKETS",
+      "deliveryMethods": [
+        {
+          "id": 1,
+          "enumName": "MOBILE",
+          "displayName": "Mobile Transfer",
+          "retailDisplayName": "Mobile Transfer",
+          "description": "Your tickets will be transferred to you electronically. Please note you need either an iOS or android mobile device to enter the event.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "attributes": [],
+      "generalAdmission": false,
+      "allInPrice": 878.0,
+      "seatScore": 51.3,
+      "valueScore": 5.1
+    },
+    {
+      "id": 8167421773,
+      "eventId": 1835677,
+      "section": "THIRD RING CENTER",
+      "sectionId": 1852947,
+      "row": "C",
+      "quantity": 2,
+      "validSplitQuantities": [
+        2
+      ],
+      "flex": false,
+      "instant": true,
+      "displayPrice": 343.0,
+      "serviceFee": 34.0,
+      "powerSeller": false,
+      "inHandDate": "2026-12-19",
+      "stockType": "PRINT_AT_HOME",
+      "deliveryMethods": [
+        {
+          "id": 3,
+          "enumName": "PRINT_AT_HOME",
+          "displayName": "Print at Home",
+          "retailDisplayName": "Print at Home",
+          "description": "Receive your tickets via email, print them in advance, and present them at the venue for entry.",
+          "price": 0,
+          "physicalDelivery": false
+        }
+      ],
+      "generalAdmission": false,
+      "allInPrice": 377.0,
+      "seatScore": 51.8,
+      "valueScore": 8.7
+    }
+  ]
+}
